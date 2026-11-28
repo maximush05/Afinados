@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink font-sans text-slate-100 antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 2px;
+  }
+  input, select, textarea {
+    @apply text-slate-100;
+  }
+  select option {
+    background: #10121a;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-md;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-ink-800/90 backdrop-blur-xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-voz text-ink shadow-[0_0_24px_-6px_#00F0FF] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08];
+  }
+  .btn-danger {
+    @apply btn border border-bateria/40 bg-bateria/10 text-bateria hover:bg-bateria/20;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition hover:bg-white/[0.08] active:scale-95 disabled:opacity-30;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 text-sm placeholder:text-slate-500 focus:border-voz/60 focus:outline-none focus:ring-2 focus:ring-voz/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 18px currentColor;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Fondo "ver el sonido": halos de color muy sutiles, sin costo de JS. */
+.studio-bg {
+  background:
+    radial-gradient(60rem 30rem at 0% -10%, rgba(0, 240, 255, 0.07), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgba(168, 85, 247, 0.07), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, rgba(255, 59, 92, 0.05), transparent 60%),
+    #090a0f;
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq {
+    animation: none !important;
+  }
+}
